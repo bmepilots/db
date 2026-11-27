@@ -39,3 +39,7 @@ Use the distinct `compose.test.yml` (project bmepilots-tests, schema bmepilots_t
 ## Chemistry learning content and backup scope
 
 Chemistry (contract 9) needs no migration or infrastructure changes. Submitted attempts are included in existing SQL backups; content is recovered from the pinned backend image/source. Original slide ZIP/PDFs and transient browser reflections are not application storage. Preserve the paired-image updater, backup locks and existing schema13. Details: [STUDY_CHEMISTRY](STUDY_CHEMISTRY.md).
+
+## Chemistry slide refresh — 2026-11-28
+
+The November Chemistry refresh needs no data migration, operator setting or new volume. Deploy the matching contract 11 image pair through the normal guarded updater. Existing SQL backups cover submitted checkpoints and source-example attempts; transient answers/reflections and supplied slide archives are not application backup files. See [refresh operations](STUDY_CHEMISTRY_REFRESH.md).
