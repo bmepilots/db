@@ -68,3 +68,7 @@ The new Exam prep area provides 38 original engineering exercises, an interactiv
 ## Second engineering midterm
 
 Backend Flyway V13 adds midterm scope to saved study attempts, preserving existing electrical results as midterm 1. Weighted mechanics results use the same Docker MariaDB and coordinated SQL backup. No ports, volumes or secrets change. Backend supports contracts 1–8; the matching frontend requires 8. See [STUDY_MIDTERM_2.md](docs/STUDY_MIDTERM_2.md) for migration, backup and rollout boundaries.
+
+## Chemistry exam preparation — contract 9
+
+Exam prep now includes Chemistry: twelve approximately ten-minute original lessons, 72 theory questions, 24 varied checkpoints and 28 numerical problems. Mocks contain 15 or 20 theory questions plus one multi-step calculation from twenty lecture-example variants. Both Engineering midterms remain available. Saved scores reuse private study attempts; no database migration or new service is needed. See [Chemistry documentation](docs/STUDY_CHEMISTRY.md) for content, implementation and maintenance, and STATUS for verified release state.

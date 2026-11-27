@@ -35,3 +35,7 @@ Use the distinct `compose.test.yml` (project bmepilots-tests, schema bmepilots_t
 - Access denied after changing `.env`: restore the correct credentials or perform a coordinated SQL rotation; do not delete volumes.
 - Database healthy but API fails: inspect backend Flyway errors and schema history.
 - Never share logs containing credentials or personal mail.
+
+## Chemistry learning content and backup scope
+
+Chemistry (contract 9) needs no migration or infrastructure changes. Submitted attempts are included in existing SQL backups; content is recovered from the pinned backend image/source. Original slide ZIP/PDFs and transient browser reflections are not application storage. Preserve the paired-image updater, backup locks and existing schema13. Details: [STUDY_CHEMISTRY](STUDY_CHEMISTRY.md).

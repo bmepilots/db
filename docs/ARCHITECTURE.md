@@ -55,3 +55,7 @@ Study contract 7 derives task progress from the existing saved-result JSON, with
 ## Study midterms — V13
 
 Backend-owned V13 adds midterm_id (default 1) and an owner/subject/midterm/history index to study_attempts. Existing result JSON stays immutable. New weighted mechanics attempts, chart snapshots and scoped progress reuse existing SQL storage and backups; no infrastructure service, secret or volume is added. Backend contract 8 and frontend requirement 8 coordinate the rollout. See STUDY_MIDTERM_2 for compatibility and restore details.
+
+## Chemistry study modules
+
+API contract 9 adds subject `chemistry` / midterm `1`, structured lesson modules, four additional bounded answer kinds and a server-validated 15/20-plus-one mock blueprint. The backend owns original generated content and grading; React owns retrieval prompts, confidence, schematic diagrams and practice flow. Subject/midterm/version scoping separates Chemistry from both Engineering banks. V11/V13 attempt snapshots and normal SQL backups are reused without a migration. `lastAttemptAt` adds a UTC per-task review date. Reflection/confidence/unfinished responses remain transient browser state. See [STUDY_CHEMISTRY](STUDY_CHEMISTRY.md).
