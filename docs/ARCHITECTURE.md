@@ -59,3 +59,11 @@ Backend-owned V13 adds midterm_id (default 1) and an owner/subject/midterm/histo
 ## Chemistry study modules
 
 API contract 9 adds subject `chemistry` / midterm `1`, structured lesson modules, four additional bounded answer kinds and a server-validated 15/20-plus-one mock blueprint. The backend owns original generated content and grading; React owns retrieval prompts, confidence, schematic diagrams and practice flow. Subject/midterm/version scoping separates Chemistry from both Engineering banks. V11/V13 attempt snapshots and normal SQL backups are reused without a migration. `lastAttemptAt` adds a UTC per-task review date. Reflection/confidence/unfinished responses remain transient browser state. See [STUDY_CHEMISTRY](STUDY_CHEMISTRY.md).
+
+## Dedicated Chemistry ABCD practice — 2026-11-27
+
+Added 60 new intermediate single-best-answer questions, five per lecture, under stable `chem-abcd-{lecture}-{number}` IDs. Each has four distinct options, one correct key and a reasoning explanation. Situational interpretation, misconceptions and short quantitative reasoning replace implausible distractors. The Chemistry catalog now contains 184 tasks; all previous 124 tasks and saved results remain unchanged.
+
+Chemistry's separate **ABCD practice** tab filters these questions by the selected topic; **Full midterm review** exposes all 60. Start the set or choose a question, evaluate each answer, then use Next Task. Native radio options display A/B/C/D; wire values remain the exact option strings. Each evaluated answer is a standard one-task PRACTICE attempt, with existing private history, Completed and collected best points. This is a sequential practice set, not a new 60-answer mock submission. Existing mixed mocks keep their original theory pool and format.
+
+Contract10 coordinates availability of the new content and frontend tab; no API payload or schema change. Catalog version stays chemistry-2026-v1 because this is an additive bank extension with unchanged old grading. `scripts/chemistry_abcd.py` owns the authored questions; the existing generator appends them using a separate RNG so earlier option orders do not change. Regenerate JSON with Python and maintain this source alongside it. SQL backups already cover saved answers; no new infrastructure is needed. Verification and rollout evidence follows below.
