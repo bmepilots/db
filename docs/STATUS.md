@@ -219,3 +219,14 @@ Pre-update backup `/srv/bmepilots/backups/20261212T112747Z/COMPLETE` exists. Fly
 Added the Basics of Aviation & Meteorology textbook (16 chapters/96 pages), all120 original tasks and four exact source papers. Contract13 coordinates backend/frontend; backend V14 adds private reading state. Notes, bookmarks, completion and self-rated spaced review are persisted. Original figures require authentication. See docs/STUDY_AVIATION.md for source caveats and extension rules.
 
 Verification: full backend Maven verify77 tests passed on isolated Docker MariaDB13308; frontend full110 tests passed and six focused tests passed after UI refinements; lint/build passed. 125 TeX formulas validated and standalone SVG previews inspected. Browser QA was not performed. Push/CI/live rollout remain to be verified; no deployment claim yet.
+
+
+## 2026-12-12 — Aviation release verified
+
+[Backend CI](https://github.com/bmepilots/backend/actions/runs/48974752350) and [frontend CI](https://github.com/bmepilots/frontend/actions/runs/48974774705) passed and published the compatible contract-13 image pair. The first backend publish attempt failed while downloading Maven, before compilation; rerunning the failed job succeeded without a code change. The updater initially deferred the release during its normal 120-second settle interval.
+
+The standard updater completed at **13:43:33 Europe/Budapest**. Running healthy containers match backend `9878cf8de811fef9eb874de81c8e44b313fb8a27` and frontend `8751317367d79ef5dc329f3837a586c8f1e1073b`. Immutable image digests: backend `sha256:865fb20bc12119e24a5be8b615e2a20b8fd01ce4865215d60031dd680f625194`; frontend `sha256:d2c95c500e819c102bde9bad9291a43cc0394466861717735bd5b5b69d87507e`. MariaDB and cloudflared are also healthy.
+
+Pre-update backup `/srv/bmepilots/backups/20261212T124258Z/COMPLETE` exists. Flyway V14 is successful and `study_reading_state` exists. The new Flyway fingerprint is `49be28d5189e9b82b480d6bc18c7ae7ef1dc54f3095b8ee5d334fc37bf96dcbb`, matching the updater state; the expected additive migration changed the prior V13 fingerprint. No update failure gate remains. The standard gateway SPA/CSRF checks passed. Updater and backup timers were active.
+
+Public `/study?subject=basics-of-aviation-and-meteorology&midterm=1` returned 200 with `index-OVr13fsN.js` / `StudyPage-00CGQt9h.js`; the served study bundle is byte-identical to the verified local production build. An initial default Python-user-agent request returned 403; the identified release-check user agent received 200. Anonymous catalog and original-figure requests both remained 401. No production member attempt or note was created for testing, and no mail configuration was changed. No browser-driven walkthrough was performed. Unrelated local Proxmox drafts remain uncommitted.

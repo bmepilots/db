@@ -25,6 +25,6 @@ optimistic conflict, CSRF and all88-question mock submission. Persistent3307 and
 unrelated3308 project were not used for tests. Frontend110 tests passed. No production
 mail was sent and no forwarding configuration was changed.
 
-Release/live evidence will be recorded in docs/STATUS.md after the normal rollout.
+Released and verified on 2026-12-12 at 13:43:33 Europe/Budapest. The completed pre-update backup, successful V14 migration, new schema fingerprint and healthy application pair are recorded in [STATUS.md](STATUS.md).
 Existing uncommitted Proxmox backup drafts are unrelated and must not be staged
 as part of this feature.
