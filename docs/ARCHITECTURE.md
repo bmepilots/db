@@ -72,3 +72,7 @@ Contract10 coordinates availability of the new content and frontend tab; no API 
 ## Chemistry slide refresh — 2026-11-28
 
 Chemistry contract 11 only extends application catalog metadata/content and frontend assets. Schema 13, Docker MariaDB, persistent mounts and backup scope are unchanged. The normal paired-image updater checks frontend requires=11 against backend contracts including 11. See [refresh operations](STUDY_CHEMISTRY_REFRESH.md).
+
+## Aviation reading state (contract13)
+
+Backend-owned FlywayV14 adds private study_reading_state, included in normal MariaDB backups with study_attempts. No new container, port or volume. Source figures/catalogs belong to the backend image. See [STUDY_AVIATION.md](STUDY_AVIATION.md).

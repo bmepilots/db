@@ -213,3 +213,9 @@ Backend CI https://github.com/bmepilots/backend/actions/runs/48967918173 and fin
 The standard updater was triggered after its settle interval and completed at **12:28:22 Europe/Budapest**. Running healthy containers match backend `79a7041f8803cb7e1cfba5a7c832e56f2866b707` and frontend `89b2a6d9ff5866760fb7e92de5eab002f92c1ca7`. Image digests: backend `sha256:792c3c15b865f45fad74eed46fc8631683413ad96aa9299aafa9855c83466329`; frontend `sha256:1636bb6f67d3136738da86c4d3fcbc5cb467a20371913d3d3efea5a56cc619e8`.
 
 Pre-update backup `/srv/bmepilots/backups/20261212T112747Z/COMPLETE` exists. Flyway fingerprint remained `c8072eaf9d4efd33739a6165689dadc9f44dab30a942085efa5eb5909b15768a`; no failure gate remains. The standard gateway SPA/CSRF checks passed. Public `/study?subject=chemistry&midterm=2` returns 200 with `index-cYbeTOhB.js` / `StudyPage-BHShe9ft.js`, matching the final build and containing the retake view. Anonymous study catalog access remains 401. Updater and backup timers were active. No production member attempt or content was submitted for testing; no browser walkthrough was performed. Unrelated Proxmox drafts remain uncommitted.
+
+## 2026-12-12 — Aviation implementation verified, release pending
+
+Added the Basics of Aviation & Meteorology textbook (16 chapters/96 pages), all120 original tasks and four exact source papers. Contract13 coordinates backend/frontend; backend V14 adds private reading state. Notes, bookmarks, completion and self-rated spaced review are persisted. Original figures require authentication. See docs/STUDY_AVIATION.md for source caveats and extension rules.
+
+Verification: full backend Maven verify77 tests passed on isolated Docker MariaDB13308; frontend full110 tests passed and six focused tests passed after UI refinements; lint/build passed. 125 TeX formulas validated and standalone SVG previews inspected. Browser QA was not performed. Push/CI/live rollout remain to be verified; no deployment claim yet.
