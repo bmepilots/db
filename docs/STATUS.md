@@ -205,3 +205,11 @@ SSH to the VM timed out on two attempts. Therefore running backend revision, con
 ## 2026-12-12 — Chemistry retake contract 12
 
 Application-only release adds bilingual Chemistry midterm 2 (75 tasks, five 40-point papers). Backend advertises API contracts 1–12; frontend requires 12. No Flyway migration, SQL backfill, volume or backup-scope change: V11/V13 already persist signed per-user results and snapshots. Existing 216-task Chemistry midterm and Engineering scopes remain unchanged. The standard image-pair updater, pre-update backup and rollback guards apply. Local verification: backend 72 tests on isolated MariaDB 13308; frontend 104 tests, lint and production build. Live/CI release evidence will follow. Unrelated Proxmox backup drafts remain uncommitted.
+
+## 2026-12-12 — Chemistry retake release verified
+
+Backend CI https://github.com/bmepilots/backend/actions/runs/48967918173 and final frontend CI https://github.com/bmepilots/frontend/actions/runs/48968281488 passed and published the compatible contract-12 image pair. Intermediate superseded frontend run 48968241690 was cancelled so the final revision could proceed.
+
+The standard updater was triggered after its settle interval and completed at **12:28:22 Europe/Budapest**. Running healthy containers match backend `79a7041f8803cb7e1cfba5a7c832e56f2866b707` and frontend `89b2a6d9ff5866760fb7e92de5eab002f92c1ca7`. Image digests: backend `sha256:792c3c15b865f45fad74eed46fc8631683413ad96aa9299aafa9855c83466329`; frontend `sha256:1636bb6f67d3136738da86c4d3fcbc5cb467a20371913d3d3efea5a56cc619e8`.
+
+Pre-update backup `/srv/bmepilots/backups/20261212T112747Z/COMPLETE` exists. Flyway fingerprint remained `c8072eaf9d4efd33739a6165689dadc9f44dab30a942085efa5eb5909b15768a`; no failure gate remains. The standard gateway SPA/CSRF checks passed. Public `/study?subject=chemistry&midterm=2` returns 200 with `index-cYbeTOhB.js` / `StudyPage-BHShe9ft.js`, matching the final build and containing the retake view. Anonymous study catalog access remains 401. Updater and backup timers were active. No production member attempt or content was submitted for testing; no browser walkthrough was performed. Unrelated Proxmox drafts remain uncommitted.
