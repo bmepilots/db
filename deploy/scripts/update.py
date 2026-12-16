@@ -75,7 +75,7 @@ def candidates(config):
         repository = config["repositories"][service]
         if repository != f"bmepilots/{service}":
             raise RuntimeError("Only the reviewed bmepilots repositories are allowed")
-        data = github(f"repos/{repository}/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=20")
+        data = github(f"repos/{repository}/actions/workflows/ci.yml/runs?branch=main&event=push&per_page=100")
         selected = select_run(data["workflow_runs"], repository, dt.datetime.now(dt.timezone.utc),
                               config.get("settle_seconds", 120))
         commit = selected["head_sha"]

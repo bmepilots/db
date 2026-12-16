@@ -28,6 +28,21 @@ def workflow(number, **changes):
 
 
 class ReleaseSelection(unittest.TestCase):
+    def test_successful_retry_missing_from_filtered_workflow_list(self):
+        def github(path):
+            if "/compare/" in path:
+                return {"status": "identical"}
+            runs = [workflow(15, html_url="old", updated_at="2020-01-01T00:00:00Z")]
+            if "status=" not in path:
+                runs.extend([workflow(16, run_attempt=2, html_url="retry", head_sha="b" * 40,
+                                      updated_at="2020-01-02T00:00:00Z"),
+                             workflow(17, conclusion="failure")])
+            return {"workflow_runs": runs}
+
+        with patch.object(update, "github", side_effect=github), patch.object(update, "SERVICES", ["backend"]):
+            result = update.candidates({"repositories": {"backend": "bmepilots/backend"}})
+        self.assertEqual(result["backend"]["sha"], "b" * 40)
+
     def test_ignores_pr_failed_and_foreign_runs(self):
         runs = [workflow(1), workflow(2, event="pull_request"), workflow(3, conclusion="failure"),
                 workflow(4, head_repository={"full_name": "other/backend"})]
